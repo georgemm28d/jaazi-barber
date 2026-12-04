@@ -30,8 +30,11 @@ Si el proyecto se creó antes de las migraciones, ejecutar en orden desde el SQL
 3. `supabase/migrations/2026-11-02-reschedule.sql` — `reschedule_booking`.
 4. `supabase/migrations/2026-11-04-remove-pending.sql` — elimina el estado `pending` y deja solo `confirmed`, `completed` y `cancelled`.
 5. `supabase/migrations/2026-11-04-booking-email.sql` — trigger de avisos por correo (requiere Resend).
-6. `supabase/migrations/2026-11-24-lead-time-1h.sql` — antelación mínima de 1 hora para citas del mismo día.
-7. `supabase/migrations/2026-11-28-phone-only-lookup.sql` — consulta, cambio y cancelación de citas solo con teléfono (sin código).
+6. `supabase/migrations/2026-11-06-sunday-hours.sql` — horario de domingo (12:00–17:00) y helpers `shop_open_minutes` / `shop_close_minutes`.
+7. `supabase/migrations/2026-11-24-lead-time-1h.sql` — antelación mínima de 1 hora para citas del mismo día.
+8. `supabase/migrations/2026-11-28-phone-only-lookup.sql` — consulta, cambio y cancelación de citas solo con teléfono (sin código).
+9. `supabase/migrations/2026-11-28-services-and-prices.sql` — servicios VIP (1 h) y actualización de precios y descripciones.
+10. `supabase/migrations/2026-12-04-booking-rules-polish.sql` — validación uniforme de teléfono (10–15 dígitos), bloqueo de cancelación en citas iniciadas y segundos en `:00`.
 
 Un proyecto nuevo creado con `schema.sql` ya incluye el estado sin `pending`. La migración de correo se aplica aparte porque necesita la API key.
 
@@ -83,7 +86,7 @@ El sitio se publica en **Cloudflare Pages** con integración directa al reposito
 - **Proyecto:** `jaazi-barber` → `https://jaazi-barber.pages.dev/`.
 - **Build command:** `bash build.sh`.
 - **Build output directory:** `dist`.
-- `build.sh` copia solo los archivos públicos (`*.html`, `robots.txt`, `llms.txt`, `sitemap.xml`, `_headers`, `.nojekyll` y `assets/`). `docs/`, `supabase/` y el resto del repositorio no se publican.
+- `build.sh` copia solo los archivos públicos (`*.html`, `*.webmanifest`, `sw.js`, `robots.txt`, `llms.txt`, `sitemap.xml`, `_headers`, `.nojekyll` y `assets/`). `docs/`, `supabase/` y el resto del repositorio no se publican.
 - **Caché:** Cloudflare sirve los estáticos con `ETag` y revalidación; no se define caché personalizada para evitar versiones viejas tras un deploy. Si hiciera falta, se purga desde *Caching → Configuration → Purge Everything*.
 - **Dominio y HTTPS:** se configuran en *Custom domains*. Para un dominio propio, añadir el registro DNS que indique el panel y activar *Always Use HTTPS*.
 - **Badge:** Cloudflare Pages no inyecta publicidad ni scripts; el HTML servido es el del repositorio.

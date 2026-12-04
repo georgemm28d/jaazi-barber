@@ -1010,7 +1010,7 @@ picture { display: contents; }
   line-height: 1.6;
   color: var(--muted-dark);
 }
-.footer h3 {
+.site-footer h3 {
   font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 500;
@@ -1029,7 +1029,7 @@ picture { display: contents; }
   font-size: 0.875rem;
   line-height: 1.5;
 }
-.footer a {
+.site-footer a {
   text-decoration: none;
   color: var(--bone);
   transition: color 160ms ease;
@@ -1057,7 +1057,7 @@ picture { display: contents; }
 }
 .footer__list li { color: rgba(244, 245, 247, 0.82); }
 @media (hover: hover) and (pointer: fine) {
-  .footer a:hover { color: var(--copper-light); }
+  .site-footer a:hover { color: var(--copper-light); }
 }
 .footer__bottom {
   display: flex;
@@ -1345,7 +1345,7 @@ html[data-theme="dark"] .site-footer {
 }
 html[data-theme="dark"] .hero__meta dd { color: #f4f5f7; }
 html[data-theme="dark"] .cta-band::after { color: #f4f5f7; opacity: 0.04; }
-html[data-theme="dark"] .footer a,
+html[data-theme="dark"] .site-footer a,
 html[data-theme="dark"] .footer__brand .brand { color: #f4f5f7; }
 html[data-theme="dark"] .footer__brand .brand__mark { background: #f4f5f7; color: #0b0c0e; }
 

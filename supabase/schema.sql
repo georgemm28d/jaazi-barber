@@ -19,12 +19,14 @@ create table if not exists public.services (
 );
 
 insert into public.services (id, name, price, duration, meta, description, sort) values
-  ('corte-personalizado', 'Corte personalizado', 27000,  30, '30 min · tijera y máquina', 'Tijera y máquina, adaptado a tu rostro y a tu rutina.', 1),
-  ('corte-barba',         'Corte + barba',        35000,  30, '30 min · corte y barba',     'Corte completo más perfilado y arreglo de barba.', 2),
-  ('barba',               'Barba',                15000,  30, '30 min · perfilado y acabado','Perfilado, arreglo y acabado de barba.', 3),
-  ('colores-fantasia',    'Colores fantasía',    120000, 120, '2 h · color a elección',      'Color a elección con preparación y acabado.', 4),
-  ('mechas-platinadas',   'Mechas platinadas',   250000, 240, '4 h · incluye corte',         'Platinado por mechas, incluye corte.', 5),
-  ('platinado-global',    'Platinado global',    250000, 240, '4 h · incluye corte',         'Platinado completo de raíz a puntas, incluye corte.', 6)
+  ('corte-personalizado', 'Corte personalizado',   29000,  30, '30 min · tijera y máquina',       'Corte con máquina o tijera según tus gustos y necesidades; incluye bebida de cortesía y un relajante masaje al finalizar.', 1),
+  ('corte-barba',         'Corte y barba',         37000,  30, '30 min · corte y barba',          'Corte con máquina o tijera según tus gustos y necesidades, más perfilado y arreglo de barba con vapor para un afeitado más suave; incluye bebida de cortesía y un relajante masaje al finalizar.', 2),
+  ('barba',               'Barba',                 15000,  30, '30 min · perfilado y acabado',    'Perfilado, arreglo y acabado de barba.', 3),
+  ('servicio-vip',        'Servicio VIP',          45000,  60, '1 h · corte y cuidado facial',    'Corte personalizado con ritual facial (vapor para abrir poros, exfoliación, mascarilla negra para puntos negros e hidratación), masaje relajante y bebida de cortesía.', 4),
+  ('servicio-vip-barba',  'Servicio VIP con barba',55000,  60, '1 h · corte, barba y facial',     'Corte y arreglo de barba con ritual facial (vapor para abrir poros, exfoliación, mascarilla negra para puntos negros e hidratación), masaje relajante y bebida de cortesía.', 5),
+  ('colores-fantasia',    'Colores fantasía',     120000, 120, '2 h · color a elección',          'Color a elección con preparación y acabado.', 6),
+  ('mechas-platinadas',   'Mechas platinadas',    250000, 240, '4 h · incluye corte',             'Platinado por mechas, incluye corte.', 7),
+  ('platinado-global',    'Platinado global',     250000, 240, '4 h · incluye corte',             'Platinado completo de raíz a puntas, incluye corte.', 8)
 on conflict (id) do update set
   name = excluded.name,
   price = excluded.price,
@@ -198,7 +200,7 @@ begin
   if length(v_name) < 2 then
     raise exception 'invalid_name';
   end if;
-  if length(v_phone) < 7 or length(v_phone) > 15 then
+  if length(v_phone) < 10 or length(v_phone) > 15 then
     raise exception 'invalid_phone';
   end if;
   if p_date is null or p_time is null or p_date < v_today then
@@ -210,7 +212,7 @@ begin
 
   v_start := extract(hour from p_time)::int * 60 + extract(minute from p_time)::int;
   v_end := v_start + s.duration;
-  if v_start % 30 <> 0 then
+  if v_start % 30 <> 0 or extract(second from p_time) <> 0 then
     raise exception 'invalid_slot';
   end if;
   -- La hora de cierre es el último inicio permitido, no el fin del servicio.
@@ -345,8 +347,14 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  digits text := regexp_replace(coalesce(p_phone, ''), '\D', '', 'g');
+  digits  text := regexp_replace(coalesce(p_phone, ''), '\D', '', 'g');
+  v_today date := (now() at time zone 'America/Bogota')::date;
+  v_now   time := (now() at time zone 'America/Bogota')::time;
 begin
+  if length(digits) < 10 or length(digits) > 15 then
+    return false;
+  end if;
+
   update public.bookings b
      set status = 'cancelled',
          cancelled_at = now(),
@@ -354,7 +362,7 @@ begin
    where upper(b.code) = upper(btrim(coalesce(p_code, '')))
      and (b.phone = digits or right(b.phone, 10) = right(digits, 10))
      and b.status = 'confirmed'
-     and b.date >= (now() at time zone 'America/Bogota')::date;
+     and (b.date > v_today or (b.date = v_today and b.time > v_now));
 
   return found;
 end;
@@ -385,7 +393,7 @@ declare
   v_today date := (now() at time zone 'America/Bogota')::date;
   v_now   time := (now() at time zone 'America/Bogota')::time;
 begin
-  if v_code !~ '^JZ-[A-Z0-9]{4,8}$' or length(v_phone) < 7 or length(v_phone) > 15 then
+  if v_code !~ '^JZ-[A-Z0-9]{4,8}$' or length(v_phone) < 10 or length(v_phone) > 15 then
     raise exception 'booking_not_found';
   end if;
 
@@ -414,7 +422,7 @@ begin
 
   v_start := extract(hour from p_time)::int * 60 + extract(minute from p_time)::int;
   v_end := v_start + b.duration;
-  if v_start % 30 <> 0 then
+  if v_start % 30 <> 0 or extract(second from p_time) <> 0 then
     raise exception 'invalid_slot';
   end if;
   -- La hora de cierre es el último inicio permitido, no el fin del servicio.

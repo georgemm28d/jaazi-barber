@@ -71,7 +71,7 @@
 
   function canCancel(b) {
     var status = statusOf(b);
-    return status.key === "confirmed" || status.key === "today";
+    return (status.key === "confirmed" || status.key === "today") && !Jaazi.hasStarted(b);
   }
 
   function cardMarkup(b) {
@@ -710,7 +710,8 @@
         save.textContent = "Guardar cambio";
       }
       showRescheduleError(api ? api.friendly(err) : "No pudimos cambiar la cita. Inténtalo de nuevo.");
-      if (err && (err.code === "slot_taken" || err.code === "invalid_slot" || err.code === "too_soon")) {
+      if (err && (err.code === "slot_taken" || err.code === "invalid_slot" ||
+          err.code === "too_soon" || err.code === "duplicate" || err.code === "outside_hours")) {
         current.time = null;
         updateRescheduleSave();
         refreshRescheduleBusy();

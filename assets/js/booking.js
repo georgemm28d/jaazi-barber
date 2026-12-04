@@ -187,6 +187,7 @@
     });
 
     if (step === 2) {
+      formError.hidden = true;
       if (api) {
         dateList.innerHTML = '<p class="slots-empty">Cargando disponibilidad…</p>';
         timesWrap.hidden = true;
@@ -543,17 +544,19 @@
       return;
     }
 
-    var slot = Jaazi.slotsFor(state.date, s.duration, state.busy).filter(function (item) {
-      return item.time === state.time;
-    })[0];
+    if (!api || state.busy !== null) {
+      var slot = Jaazi.slotsFor(state.date, s.duration, state.busy).filter(function (item) {
+        return item.time === state.time;
+      })[0];
 
-    if (!slot || !slot.available) {
-      state.time = null;
-      renderTimes();
-      updateSummary();
-      goTo(2);
-      if (window.UI) UI.toast("Ese horario acaba de ocuparse. Elige otro, por favor.");
-      return;
+      if (!slot || !slot.available) {
+        state.time = null;
+        renderTimes();
+        updateSummary();
+        goTo(2);
+        if (window.UI) UI.toast("Ese horario acaba de ocuparse. Elige otro, por favor.");
+        return;
+      }
     }
 
     if (Jaazi.isTooSoon(state.date, state.time)) {
@@ -596,15 +599,14 @@
         showConfirmation(booking);
       }, function (error) {
         resetSubmit();
-        var retry = error.code === "slot_taken" || error.code === "invalid_slot" || error.code === "too_soon";
+        var retry = error.code === "slot_taken" || error.code === "invalid_slot" ||
+          error.code === "too_soon" || error.code === "duplicate" || error.code === "outside_hours";
         var message = api.friendly(error);
         formError.textContent = message;
         formError.hidden = false;
         if (retry) {
           if (window.UI) UI.toast(message);
-          loadBusy().then(function () {
-            goTo(2);
-          });
+          goTo(2);
         }
       });
       return;
@@ -639,10 +641,6 @@
     document.getElementById("confirm-copy").textContent =
       "Tu cita de " + booking.serviceName + (api ? " quedó confirmada." : " quedó guardada.") +
       " Llega cinco minutos antes; si necesitas cambiarla o cancelarla, usa tu número de teléfono en Revisar cita.";
-    var codeEl = document.getElementById("confirm-code");
-    if (codeEl) codeEl.textContent = booking.code;
-    var codeInlineEl = document.getElementById("confirm-code-inline");
-    if (codeInlineEl) codeInlineEl.textContent = booking.code;
 
     var details = document.getElementById("confirm-details");
     details.innerHTML =
@@ -662,34 +660,7 @@
     });
   }
 
-  /* ---------- Copiar código / calendario ---------- */
-
-  var copyBtn = form.querySelector("[data-copy]");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", function () {
-      if (!state.booking) return;
-      var code = state.booking.code;
-      function done() {
-        if (window.UI) UI.toast("Código " + code + " copiado.");
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(done, fallback);
-      } else {
-        fallback();
-      }
-      function fallback() {
-        var temp = document.createElement("textarea");
-        temp.value = code;
-        temp.setAttribute("readonly", "");
-        temp.style.position = "fixed";
-        temp.style.opacity = "0";
-        document.body.appendChild(temp);
-        temp.select();
-        try { document.execCommand("copy"); done(); } catch (err) { /* noop */ }
-        temp.remove();
-      }
-    });
-  }
+  /* ---------- Calendario ---------- */
 
   var icsBtn = form.querySelector("[data-ics]");
   if (icsBtn) {
@@ -736,6 +707,9 @@
 
       updateSummary();
       goTo(targetStep, { silent: true });
+      if (targetStep === 3 && api) {
+        loadBusy();
+      }
       if (targetStep > 1) {
         var chosen = dateList.querySelector('input[value="' + state.date + '"]');
         if (chosen) chosen.closest(".date").scrollIntoView({ block: "nearest", inline: "center" });

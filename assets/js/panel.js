@@ -189,7 +189,7 @@
 
     var today = Jaazi.todayKey();
     var identity = api.me
-      ? api.me().then(function (info) { return info; }, function () { return null; })
+      ? withAuth(function () { return api.me(); }).then(function (info) { return info; }, function () { return null; })
       : Promise.resolve(null);
 
     Promise.all([
@@ -441,7 +441,9 @@
       blockStart.value = blockTimeValue(bounds.open);
     }
     if (!blockEnd.value || blockEnd.value <= blockStart.value) {
-      blockEnd.value = blockTimeValue(bounds.open + 30);
+      var parts = blockStart.value.split(":");
+      var startMin = Number(parts[0]) * 60 + Number(parts[1]);
+      blockEnd.value = blockTimeValue(Math.min(startMin + 30, last));
     }
   }
 
@@ -640,14 +642,26 @@
 
   /* ---------- Pestañas, refresco y arranque ---------- */
 
-  document.querySelectorAll("[data-tab]").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      state.filter = tab.dataset.tab;
-      document.querySelectorAll("[data-tab]").forEach(function (other) {
-        other.setAttribute("aria-selected", other === tab ? "true" : "false");
-      });
-      document.getElementById("booking-panel").setAttribute("aria-labelledby", tab.id);
-      renderBookings();
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-tab]"));
+  function selectTab(tab, focus) {
+    state.filter = tab.dataset.tab;
+    tabs.forEach(function (other) {
+      var on = other === tab;
+      other.setAttribute("aria-selected", on ? "true" : "false");
+      other.tabIndex = on ? 0 : -1;
+    });
+    document.getElementById("booking-panel").setAttribute("aria-labelledby", tab.id);
+    renderBookings();
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () { selectTab(tab, false); });
+    tab.addEventListener("keydown", function (e) {
+      var index = tabs.indexOf(tab);
+      if (e.key === "ArrowRight") { e.preventDefault(); selectTab(tabs[(index + 1) % tabs.length], true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); selectTab(tabs[(index - 1 + tabs.length) % tabs.length], true); }
+      if (e.key === "Home") { e.preventDefault(); selectTab(tabs[0], true); }
+      if (e.key === "End") { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
     });
   });
 
