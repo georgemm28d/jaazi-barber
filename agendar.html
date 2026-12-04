@@ -53,12 +53,12 @@
   <link rel="preload" href="assets/fonts/fraunces-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/site.css?v=4">
-  <link rel="stylesheet" href="assets/css/booking.css?v=2">
+  <link rel="stylesheet" href="assets/css/site.css?v=5">
+  <link rel="stylesheet" href="assets/css/booking.css?v=4">
   <script src="assets/js/api.js?v=3" defer></script>
-  <script src="assets/js/store.js?v=3" defer></script>
+  <script src="assets/js/store.js?v=4" defer></script>
   <script src="assets/js/site.js?v=3" defer></script>
-  <script src="assets/js/booking.js?v=3" defer></script>
+  <script src="assets/js/booking.js?v=5" defer></script>
 </head>
 <body data-page="agendar">
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -200,7 +200,7 @@
                 <span class="choice__mark" aria-hidden="true"></span>
                 <span class="choice__body">
                   <span class="choice__name">Colores fantasía</span>
-                  <span class="choice__meta">2 h · color a elección</span>
+                  <span class="choice__meta">2 h · color a elección · agenda directa con Jaazi</span>
                 </span>
                 <span class="choice__price">$ 120.000</span>
               </label>
@@ -209,7 +209,7 @@
                 <span class="choice__mark" aria-hidden="true"></span>
                 <span class="choice__body">
                   <span class="choice__name">Mechas platinadas</span>
-                  <span class="choice__meta">4 h · incluye corte</span>
+                  <span class="choice__meta">4 h · incluye corte · agenda directa con Jaazi</span>
                 </span>
                 <span class="choice__price">$ 250.000</span>
               </label>
@@ -218,12 +218,26 @@
                 <span class="choice__mark" aria-hidden="true"></span>
                 <span class="choice__body">
                   <span class="choice__name">Platinado global</span>
-                  <span class="choice__meta">4 h · incluye corte</span>
+                  <span class="choice__meta">4 h · incluye corte · agenda directa con Jaazi</span>
                 </span>
                 <span class="choice__price">$ 250.000</span>
               </label>
             </fieldset>
             <p class="field__error" data-error="service" role="alert" hidden></p>
+
+            <div class="direct-notice" id="direct-booking-notice" role="status" aria-live="polite" tabindex="-1" hidden>
+              <p class="direct-notice__eyebrow">Agenda directa con Jaazi</p>
+              <h3 class="direct-notice__title" data-direct-title>Este servicio se agenda directamente con Jaazi</h3>
+              <p class="direct-notice__body" data-direct-body>
+                Los servicios de color requieren valoración previa de tiempo y preparación. Escríbele directo a Jaazi por WhatsApp (+57 313 538 1239) para coordinar tu cita.
+              </p>
+              <div class="direct-notice__actions">
+                <a class="btn btn--primary" data-direct-wa href="https://wa.me/573135381239" target="_blank" rel="noopener">
+                  Agendar por WhatsApp
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+            </div>
 
             <div class="step__actions">
               <button class="btn btn--primary" type="button" data-next="2">

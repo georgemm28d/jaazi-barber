@@ -14,6 +14,7 @@ window.Jaazi = (function () {
   var SUNDAY_CLOSE = 17 * 60; // último inicio del domingo, 17:00
   var STEP = 30;             // cada 30 min
   var LEAD = 60;             // 1 h de antelación para hoy
+  var WHATSAPP_BASE = "https://wa.me/573135381239";
 
   var SERVICES = [
     {
@@ -62,7 +63,8 @@ window.Jaazi = (function () {
       price: 120000,
       duration: 120,
       meta: "2 h · color a elección",
-      desc: "Color a elección con preparación y acabado."
+      desc: "Color a elección con preparación y acabado.",
+      directBooking: true
     },
     {
       id: "mechas-platinadas",
@@ -70,7 +72,8 @@ window.Jaazi = (function () {
       price: 250000,
       duration: 240,
       meta: "4 h · incluye corte",
-      desc: "Platinado por mechas, incluye corte."
+      desc: "Platinado por mechas, incluye corte.",
+      directBooking: true
     },
     {
       id: "platinado-global",
@@ -78,7 +81,8 @@ window.Jaazi = (function () {
       price: 250000,
       duration: 240,
       meta: "4 h · incluye corte",
-      desc: "Platinado completo de raíz a puntas, incluye corte."
+      desc: "Platinado completo de raíz a puntas, incluye corte.",
+      directBooking: true
     }
   ];
 
@@ -215,6 +219,17 @@ window.Jaazi = (function () {
       if (SERVICES[i].id === id) return SERVICES[i];
     }
     return null;
+  }
+
+  function isDirectService(serviceOrId) {
+    var s = typeof serviceOrId === "string" ? getService(serviceOrId) : serviceOrId;
+    return Boolean(s && s.directBooking);
+  }
+
+  function whatsappUrl(serviceOrId) {
+    var s = typeof serviceOrId === "string" ? getService(serviceOrId) : serviceOrId;
+    if (!s || !s.name) return WHATSAPP_BASE;
+    return WHATSAPP_BASE + "?text=" + encodeURIComponent("Hola Jaazi, quiero agendar " + s.name + ".");
   }
 
   /* ---------- Almacenamiento ---------- */
@@ -503,6 +518,8 @@ window.Jaazi = (function () {
     scheduleLabel: scheduleLabel,
     dayEndFor: dayEndFor,
     getService: getService,
+    isDirectService: isDirectService,
+    whatsappUrl: whatsappUrl,
     read: read,
     addBooking: addBooking,
     removeBooking: removeBooking,

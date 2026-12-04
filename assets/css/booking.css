@@ -244,6 +244,60 @@ html[data-theme="dark"] .panel {
   cursor: not-allowed;
 }
 
+/* ---------- Aviso de agenda directa (WhatsApp) ---------- */
+
+.direct-notice {
+  margin-top: 16px;
+  padding: clamp(16px, 2.6vw, 22px);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--ink);
+  border-radius: var(--r-md);
+  background: var(--bone);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+  animation: stepIn 220ms var(--ease) both;
+}
+.direct-notice:focus {
+  outline: 2px solid var(--copper-deep);
+  outline-offset: 2px;
+}
+.direct-notice__eyebrow {
+  margin-bottom: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--copper-deep);
+}
+.direct-notice__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin-bottom: 8px;
+}
+.direct-notice__body {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 48ch;
+}
+.direct-notice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.direct-notice__actions .btn {
+  min-height: 46px;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
+}
+html[data-theme="dark"] .direct-notice {
+  border-left-color: var(--copper-light);
+  background: var(--tone);
+}
+
 /* ---------- Fechas ---------- */
 
 .field-group { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
@@ -1064,6 +1118,7 @@ html[data-theme="dark"] .panel {
 
   .step__actions { flex-direction: column-reverse; align-items: stretch; }
   .step__actions .btn { width: 100%; }
+  .direct-notice__actions .btn { width: 100%; }
   .back-link { justify-content: center; }
   .confirm__actions { flex-direction: column; }
   .confirm__actions .btn { width: 100%; }
@@ -1077,7 +1132,7 @@ html[data-theme="dark"] .panel {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .step, .confirm, .cancel-confirm, .reschedule { animation: none; }
+  .step, .confirm, .cancel-confirm, .reschedule, .direct-notice { animation: none; }
   .confirm__icon circle { stroke-dashoffset: 0; animation: none; }
   .confirm__icon path { stroke-dashoffset: 0; animation: none; }
   .appt { transition: none; }

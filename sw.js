@@ -5,7 +5,7 @@
    - Estáticos propios: stale-while-revalidate.
    ========================================================= */
 
-var CACHE_NAME = "jaazi-pwa-v3";
+var CACHE_NAME = "jaazi-pwa-v5";
 var PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -21,13 +21,13 @@ var PRECACHE_URLS = [
   "/assets/fonts/fraunces-latin.woff2",
   "/assets/fonts/fraunces-latin-italic.woff2",
   "/assets/fonts/inter-latin.woff2",
-  "/assets/css/site.css?v=4",
-  "/assets/css/booking.css?v=2",
+  "/assets/css/site.css?v=5",
+  "/assets/css/booking.css?v=4",
   "/assets/js/config.js",
   "/assets/js/api.js?v=3",
-  "/assets/js/store.js?v=3",
+  "/assets/js/store.js?v=4",
   "/assets/js/site.js?v=3",
-  "/assets/js/booking.js?v=3",
+  "/assets/js/booking.js?v=5",
   "/assets/js/review.js?v=3",
   "/assets/js/location-notice.js?v=2"
 ];

@@ -20,6 +20,11 @@
   var availabilityNote = document.getElementById("availability-note");
   var submitBtn = document.getElementById("submit-btn");
   var formError = document.getElementById("form-error");
+  var directNotice = document.getElementById("direct-booking-notice");
+  var directTitle = directNotice ? directNotice.querySelector("[data-direct-title]") : null;
+  var directBody = directNotice ? directNotice.querySelector("[data-direct-body]") : null;
+  var directWaLink = directNotice ? directNotice.querySelector("[data-direct-wa]") : null;
+  var nextToStep2Btn = form.querySelector('[data-next="2"]');
   var state = {
     step: 1,
     serviceId: null,
@@ -65,6 +70,55 @@
       top: Math.max(0, top),
       behavior: reduceMotion.matches ? "auto" : "smooth"
     });
+  }
+
+  function scrollToDirectNotice(onlyIfOutside) {
+    if (!directNotice || directNotice.hidden) return;
+    var header = document.querySelector(".site-header");
+    var offset = (header ? header.offsetHeight : 72) + 16;
+    var rect = directNotice.getBoundingClientRect();
+    if (onlyIfOutside && rect.top >= offset && rect.bottom <= window.innerHeight - 16) return;
+    window.scrollTo({
+      top: Math.max(0, rect.top + window.scrollY - offset),
+      behavior: reduceMotion.matches ? "auto" : "smooth"
+    });
+  }
+
+  function syncDirectNotice() {
+    var s = service();
+    var isDirect = Boolean(s && Jaazi.isDirectService(s));
+    if (directNotice) {
+      directNotice.hidden = !isDirect;
+      if (isDirect) {
+        if (directTitle) {
+          directTitle.textContent = s.name + " se agenda directamente con Jaazi";
+        }
+        if (directBody) {
+          directBody.textContent =
+            "El servicio " + s.name +
+            " requiere valoración previa de tiempo y preparación. Escríbele directo a Jaazi por WhatsApp (+57 313 538 1239) para coordinar tu cita.";
+        }
+        if (directWaLink) {
+          directWaLink.href = Jaazi.whatsappUrl(s);
+        }
+      } else if (directWaLink) {
+        directWaLink.href = Jaazi.whatsappUrl(null);
+      }
+    }
+    if (nextToStep2Btn) {
+      nextToStep2Btn.disabled = isDirect;
+      if (isDirect) nextToStep2Btn.setAttribute("aria-disabled", "true");
+      else nextToStep2Btn.removeAttribute("aria-disabled");
+    }
+    if (isDirect) {
+      state.date = null;
+      state.time = null;
+      if (timesWrap) timesWrap.hidden = true;
+      if (timeGroups) timeGroups.innerHTML = "";
+      setStepError("date", "");
+      setStepError("time", "");
+    }
+    return isDirect;
   }
 
   function setStepError(name, message) {
@@ -150,10 +204,11 @@
 
   function updateSummary() {
     var s = service();
+    var isDirect = Boolean(s && Jaazi.isDirectService(s));
     var map = {
       service: s ? s.name : "Por elegir",
-      date: state.date ? Jaazi.formatMedium(state.date) : "Por elegir",
-      time: state.time ? Jaazi.timeLabel(state.time) : "Por elegir",
+      date: isDirect ? "Directo por WhatsApp" : (state.date ? Jaazi.formatMedium(state.date) : "Por elegir"),
+      time: isDirect ? "Con Jaazi" : (state.time ? Jaazi.timeLabel(state.time) : "Por elegir"),
       duration: s ? Jaazi.durationLabel(s.duration) : "—",
       price: s ? Jaazi.formatPrice(s.price) : "—"
     };
@@ -162,7 +217,13 @@
       var el = document.querySelector('[data-summary="' + key + '"]');
       if (!el) return;
       el.textContent = map[key];
-      el.classList.toggle("is-empty", key === "service" && !s || key === "date" && !state.date || key === "time" && !state.time || key === "duration" && !s);
+      el.classList.toggle(
+        "is-empty",
+        (key === "service" && !s) ||
+        (key === "date" && !isDirect && !state.date) ||
+        (key === "time" && !isDirect && !state.time) ||
+        (key === "duration" && !s)
+      );
     });
 
     var stepEl = document.querySelector("[data-summary-step]");
@@ -173,6 +234,9 @@
 
   function goTo(step, options) {
     options = options || {};
+    if (step > 1 && Jaazi.isDirectService(state.serviceId)) {
+      step = 1;
+    }
     state.step = step;
 
     steps.forEach(function (el) {
@@ -185,6 +249,10 @@
       if (n === step) el.setAttribute("aria-current", "step");
       else el.removeAttribute("aria-current");
     });
+
+    if (step === 1) {
+      syncDirectNotice();
+    }
 
     if (step === 2) {
       formError.hidden = true;
@@ -199,6 +267,10 @@
           renderDates();
         });
       } else {
+        if (!state.date && timesWrap) {
+          timesWrap.hidden = true;
+          if (timeGroups) timeGroups.innerHTML = "";
+        }
         renderDates();
       }
     }
@@ -215,6 +287,12 @@
       setStepError("service", "Elige un servicio para continuar.");
       var first = form.querySelector('input[name="service"]');
       if (first) first.focus();
+      return false;
+    }
+    if (Jaazi.isDirectService(state.serviceId)) {
+      syncDirectNotice();
+      if (directNotice) directNotice.focus({ preventScroll: true });
+      scrollToDirectNotice(true);
       return false;
     }
     setStepError("service", "");
@@ -290,7 +368,7 @@
     if (state.date && !selectedStillValid) {
       state.date = null;
       state.time = null;
-      timesWrap.hidden = true;
+      if (timesWrap) timesWrap.hidden = true;
     }
 
     if (state.date) {
@@ -305,6 +383,9 @@
         });
       }
       renderTimes();
+    } else if (timesWrap) {
+      timesWrap.hidden = true;
+      if (timeGroups) timeGroups.innerHTML = "";
     }
   }
 
@@ -386,12 +467,20 @@
       state.serviceId = target.value;
       state.time = null;
       setStepError("service", "");
+      var isDirect = syncDirectNotice();
       var s = service();
-      if (state.date && s && !Jaazi.isDayAvailable(state.date, s.duration, state.busy)) {
+      if (!isDirect && state.date && s && !Jaazi.isDayAvailable(state.date, s.duration, state.busy)) {
         state.date = null;
+        if (timesWrap) timesWrap.hidden = true;
+        if (timeGroups) timeGroups.innerHTML = "";
       }
       updateSummary();
       saveDraft();
+      if (isDirect && window.matchMedia("(max-width: 980px)").matches) {
+        requestAnimationFrame(function () {
+          scrollToDirectNotice(true);
+        });
+      }
       return;
     }
 
@@ -490,6 +579,11 @@
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (state.submitting) return;
+    if (Jaazi.isDirectService(state.serviceId)) {
+      syncDirectNotice();
+      goTo(1);
+      return;
+    }
     clearFieldErrors();
 
     var name = document.getElementById("name");
@@ -537,7 +631,12 @@
     }
 
     var s = service();
-    if (!s || !state.date || !state.time) {
+    if (!s || Jaazi.isDirectService(s) || !state.date || !state.time) {
+      if (s && Jaazi.isDirectService(s)) {
+        syncDirectNotice();
+        goTo(1);
+        return;
+      }
       formError.textContent = "Falta elegir servicio, día u hora. Vuelve atrás para completarlo.";
       formError.hidden = false;
       goTo(!s ? 1 : 2);
@@ -690,7 +789,9 @@
       var radio = form.querySelector('input[name="service"][value="' + preset.serviceId + '"]');
       if (radio) radio.checked = true;
 
-      if (preset.date) {
+      var isDirectPreset = Jaazi.isDirectService(state.serviceId);
+
+      if (preset.date && !isDirectPreset) {
         state.date = preset.date;
         state.time = preset.time || null;
         var s = service();
@@ -700,13 +801,20 @@
         }
       }
 
-      var targetStep = Number(preset.step) || 1;
+      var targetStep = isDirectPreset ? 1 : (Number(preset.step) || 1);
       if (targetStep > 1 && !state.date) targetStep = 1;
       if (targetStep > 2 && !state.time) targetStep = 2;
       if (targetStep > 3) targetStep = 3;
 
+      syncDirectNotice();
       updateSummary();
       goTo(targetStep, { silent: true });
+      if (isDirectPreset && fromQuery) {
+        requestAnimationFrame(function () {
+          scrollToDirectNotice(true);
+          if (directNotice) directNotice.focus({ preventScroll: true });
+        });
+      }
       if (targetStep === 3 && api) {
         loadBusy();
       }
@@ -715,8 +823,39 @@
         if (chosen) chosen.closest(".date").scrollIntoView({ block: "nearest", inline: "center" });
       }
     } else {
+      syncDirectNotice();
       updateSummary();
       goTo(1, { silent: true });
     }
   })();
+
+  window.addEventListener("pageshow", function (event) {
+    if (state.booking || (confirmation && !confirmation.hidden)) return;
+    var checked = form.querySelector('input[name="service"]:checked');
+    var domServiceId = checked ? checked.value : null;
+    var mismatch = domServiceId !== state.serviceId;
+    var isDirect = Boolean(domServiceId && Jaazi.isDirectService(domServiceId));
+    if (!(event && event.persisted) && !mismatch && !(isDirect && state.step > 1)) return;
+
+    if (mismatch) {
+      state.serviceId = domServiceId;
+      state.time = null;
+      if (!isDirect && state.date) {
+        var s = service();
+        if (s && !api && !Jaazi.isDayAvailable(state.date, s.duration, state.busy)) {
+          state.date = null;
+          if (timesWrap) timesWrap.hidden = true;
+          if (timeGroups) timeGroups.innerHTML = "";
+        }
+      }
+    }
+
+    if (isDirect && state.step > 1) {
+      goTo(1, { silent: true });
+      return;
+    }
+
+    syncDirectNotice();
+    updateSummary();
+  });
 })();
