@@ -22,8 +22,8 @@ window.Jaazi = (function () {
       name: "Corte personalizado",
       price: 29000,
       duration: 30,
-      meta: "30 min · tijera, máquina y mascarilla negra",
-      desc: "Corte con máquina o tijera según tus gustos y necesidades; incluye mascarilla negra, bebida de cortesía y un relajante masaje al finalizar."
+      meta: "30 min · corte, shampoo y mascarilla negra",
+      desc: "Corte con máquina o tijera según tu estilo y necesidades; incluye lavado con shampoo, mascarilla negra, bebida de cortesía y masaje relajante al finalizar."
     },
     {
       id: "corte-barba",
@@ -31,7 +31,7 @@ window.Jaazi = (function () {
       price: 37000,
       duration: 30,
       meta: "30 min · corte, barba y shampoo",
-      desc: "Corte con máquina o tijera según tus gustos y necesidades, lavado con shampoo, perfilado y arreglo de barba con vapor para un afeitado más suave; incluye bebida de cortesía y un relajante masaje al finalizar."
+      desc: "Corte con máquina o tijera según tu estilo y necesidades, más perfilado y arreglo de barba con vapor para un afeitado más suave; incluye lavado con shampoo, bebida de cortesía y masaje relajante al finalizar."
     },
     {
       id: "barba",
@@ -46,16 +46,16 @@ window.Jaazi = (function () {
       name: "Servicio VIP",
       price: 45000,
       duration: 60,
-      meta: "1 h · corte, shampoo y cuidado facial",
-      desc: "Corte personalizado con lavado con shampoo, ritual facial (vapor para abrir poros, exfoliación, mascarilla negra para puntos negros e hidratación), masaje relajante y bebida de cortesía."
+      meta: "1 h · corte, shampoo y ritual facial",
+      desc: "Corte personalizado con lavado con shampoo y ritual facial completo (vapor para abrir poros, exfoliación, mascarilla negra para puntos negros, parches de hidrogel para los ojos e hidratación); incluye masaje relajante y bebida de cortesía."
     },
     {
       id: "servicio-vip-barba",
       name: "Servicio VIP con barba",
       price: 55000,
       duration: 60,
-      meta: "1 h · corte, barba, shampoo y facial",
-      desc: "Corte y arreglo de barba con lavado con shampoo, ritual facial (vapor para abrir poros, exfoliación, mascarilla negra para puntos negros e hidratación), masaje relajante y bebida de cortesía."
+      meta: "1 h · corte, barba, shampoo y ritual facial",
+      desc: "Corte personalizado y arreglo de barba con lavado con shampoo y ritual facial completo (vapor para abrir poros, exfoliación, mascarilla negra para puntos negros, parches de hidrogel para los ojos e hidratación); incluye masaje relajante y bebida de cortesía."
     },
     {
       id: "colores-fantasia",

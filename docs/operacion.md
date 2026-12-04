@@ -36,6 +36,7 @@ Si el proyecto se creó antes de las migraciones, ejecutar en orden desde el SQL
 9. `supabase/migrations/2026-11-28-services-and-prices.sql` — servicios VIP (1 h) y actualización de precios y descripciones.
 10. `supabase/migrations/2026-12-04-booking-rules-polish.sql` — validación uniforme de teléfono (10–15 dígitos), bloqueo de cancelación en citas iniciadas y segundos en `:00`.
 11. `supabase/migrations/2026-12-04-barba-price-and-service-extras.sql` — sube Barba a $ 17.000, añade mascarilla negra a Corte personalizado y lavado con shampoo a todos los demás servicios.
+12. `supabase/migrations/2026-12-04-vip-hydrogel-and-copy-polish.sql` — añade parches de hidrogel para los ojos en los servicios VIP, lavado con shampoo en Corte personalizado y pulido de redacción en toda la carta.
 
 Un proyecto nuevo creado con `schema.sql` ya incluye el estado sin `pending`. La migración de correo se aplica aparte porque necesita la API key.
 

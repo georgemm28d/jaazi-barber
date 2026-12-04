@@ -4,7 +4,7 @@
 
 ## Páginas
 
-- [Servicios](https://jaazi-barber.pages.dev/#servicios): corte personalizado $ 29.000 (30 min, incluye mascarilla negra), corte y barba $ 37.000 (30 min, incluye shampoo), barba $ 17.000 (30 min, incluye shampoo), Servicio VIP $ 45.000 (1 h, incluye shampoo), Servicio VIP con barba $ 55.000 (1 h, incluye shampoo), colores fantasía $ 120.000 (2 h, incluye shampoo), mechas platinadas $ 250.000 (4 h, incluye corte y shampoo), platinado global $ 250.000 (4 h, incluye corte y shampoo), en COP
+- [Servicios](https://jaazi-barber.pages.dev/#servicios): corte personalizado $ 29.000 (30 min, incluye shampoo y mascarilla negra), corte y barba $ 37.000 (30 min, incluye shampoo), barba $ 17.000 (30 min, incluye shampoo), Servicio VIP $ 45.000 (1 h, incluye shampoo, ritual facial y parches de hidrogel para los ojos), Servicio VIP con barba $ 55.000 (1 h, incluye shampoo, ritual facial y parches de hidrogel para los ojos), colores fantasía $ 120.000 (2 h, incluye shampoo), mechas platinadas $ 250.000 (4 h, incluye corte y shampoo), platinado global $ 250.000 (4 h, incluye corte y shampoo), en COP
 - [Trabajo reciente](https://jaazi-barber.pages.dev/#trabajo): fotos reales del trabajo de Jaazi en Chía
 - [Preguntas frecuentes](https://jaazi-barber.pages.dev/#preguntas): duración, cambio de fecha y hora, cancelación en cualquier momento, pago, atención con cita y ubicación
 - [Agendar cita](https://jaazi-barber.pages.dev/agendar): reserva en línea en 3 pasos, con confirmación inmediata
