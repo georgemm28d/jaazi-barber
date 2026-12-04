@@ -22,48 +22,48 @@ window.Jaazi = (function () {
       name: "Corte personalizado",
       price: 29000,
       duration: 30,
-      meta: "30 min · tijera y máquina",
-      desc: "Corte con máquina o tijera según tus gustos y necesidades; incluye bebida de cortesía y un relajante masaje al finalizar."
+      meta: "30 min · tijera, máquina y mascarilla negra",
+      desc: "Corte con máquina o tijera según tus gustos y necesidades; incluye mascarilla negra, bebida de cortesía y un relajante masaje al finalizar."
     },
     {
       id: "corte-barba",
       name: "Corte y barba",
       price: 37000,
       duration: 30,
-      meta: "30 min · corte y barba",
-      desc: "Corte con máquina o tijera según tus gustos y necesidades, más perfilado y arreglo de barba con vapor para un afeitado más suave; incluye bebida de cortesía y un relajante masaje al finalizar."
+      meta: "30 min · corte, barba y shampoo",
+      desc: "Corte con máquina o tijera según tus gustos y necesidades, lavado con shampoo, perfilado y arreglo de barba con vapor para un afeitado más suave; incluye bebida de cortesía y un relajante masaje al finalizar."
     },
     {
       id: "barba",
       name: "Barba",
-      price: 15000,
+      price: 17000,
       duration: 30,
-      meta: "30 min · perfilado y acabado",
-      desc: "Perfilado, arreglo y acabado de barba."
+      meta: "30 min · perfilado, acabado y shampoo",
+      desc: "Perfilado, arreglo y acabado de barba; incluye lavado con shampoo."
     },
     {
       id: "servicio-vip",
       name: "Servicio VIP",
       price: 45000,
       duration: 60,
-      meta: "1 h · corte y cuidado facial",
-      desc: "Corte personalizado con ritual facial (vapor para abrir poros, exfoliación, mascarilla negra para puntos negros e hidratación), masaje relajante y bebida de cortesía."
+      meta: "1 h · corte, shampoo y cuidado facial",
+      desc: "Corte personalizado con lavado con shampoo, ritual facial (vapor para abrir poros, exfoliación, mascarilla negra para puntos negros e hidratación), masaje relajante y bebida de cortesía."
     },
     {
       id: "servicio-vip-barba",
       name: "Servicio VIP con barba",
       price: 55000,
       duration: 60,
-      meta: "1 h · corte, barba y facial",
-      desc: "Corte y arreglo de barba con ritual facial (vapor para abrir poros, exfoliación, mascarilla negra para puntos negros e hidratación), masaje relajante y bebida de cortesía."
+      meta: "1 h · corte, barba, shampoo y facial",
+      desc: "Corte y arreglo de barba con lavado con shampoo, ritual facial (vapor para abrir poros, exfoliación, mascarilla negra para puntos negros e hidratación), masaje relajante y bebida de cortesía."
     },
     {
       id: "colores-fantasia",
       name: "Colores fantasía",
       price: 120000,
       duration: 120,
-      meta: "2 h · color a elección",
-      desc: "Color a elección con preparación y acabado.",
+      meta: "2 h · color a elección y shampoo",
+      desc: "Color a elección con preparación, lavado con shampoo y acabado.",
       directBooking: true
     },
     {
@@ -71,8 +71,8 @@ window.Jaazi = (function () {
       name: "Mechas platinadas",
       price: 250000,
       duration: 240,
-      meta: "4 h · incluye corte",
-      desc: "Platinado por mechas, incluye corte.",
+      meta: "4 h · incluye corte y shampoo",
+      desc: "Platinado por mechas; incluye corte y lavado con shampoo.",
       directBooking: true
     },
     {
@@ -80,8 +80,8 @@ window.Jaazi = (function () {
       name: "Platinado global",
       price: 250000,
       duration: 240,
-      meta: "4 h · incluye corte",
-      desc: "Platinado completo de raíz a puntas, incluye corte.",
+      meta: "4 h · incluye corte y shampoo",
+      desc: "Platinado completo de raíz a puntas; incluye corte y lavado con shampoo.",
       directBooking: true
     }
   ];
